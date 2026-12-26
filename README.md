@@ -19,7 +19,7 @@ This repo doubles as the extension development bench. See [plug/README.md](plug/
   repo/js/<package>.js (JavaScript), with the @package header matching the file
   name and @apiVersion 2. The index.json regenerates automatically on push.
 
-> The bench needs a Go >= 1.27 toolchain (the index generator itself is
+> The bench needs a Go >= 1.27.4 toolchain (the index generator itself is
 > stdlib-only). The V2 runtime (miru-core) is vendored as a git submodule, so
 > the bench always builds against the pinned upstream API — run
 > git submodule update --init --recursive after cloning.

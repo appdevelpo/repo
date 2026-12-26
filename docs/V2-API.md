@@ -91,10 +91,13 @@ var latest = async (page) => {
 | `load` | `()` | — (runs once at load) |
 | `latest` | `(page)` | `[{ title, url, cover }]` |
 | `search` | `(keyword, page)` | `[{ title, url, cover }]` |
-| `detail` | `(url)` | `{ title, cover, intro, episodes: [...] }` |
+| `detail` | `(url)` | `{ title, url, cover, desc, tags: [...], episodes: [...] }` |
 | `watch` | `(url)` | **a list of mirrors** (see below) |
 | `mirror` | `(url)` | the final watchable resource |
 | `createFilter` | `()` | filter definitions |
+
+`tags` is an optional list of strings (genres, categories). The app shows them
+as chips on the detail page.
 
 ### watch() returns mirrors, not the final link
 
@@ -191,7 +194,7 @@ func Search(pkg, kw string, page int, filter sdk.Filter) ([]sdk.ExtensionListIte
 }
 
 func Detail(pkg, url string) (*sdk.ExtensionDetail, error) {
-	return &sdk.ExtensionDetail{Title: "One"}, nil
+	return &sdk.ExtensionDetail{Title: "One", Tags: []string{"Action"}}, nil
 }
 
 func Watch(pkg, url string) (*sdk.ExtensionWatch, error) {
@@ -221,6 +224,41 @@ worked examples.
 `Latest(pkg, page)`, `Search(pkg, keyword, page, filter)`,
 `Detail(pkg, url)`, `Watch(pkg, url)`, `Mirror(pkg, url)`,
 `CreateFilter(pkg, filter)`, and an optional `Load()` that runs once.
+
+`ExtensionDetail.Tags` is an optional `[]string` of genres or categories. The
+app shows them as chips on the detail page.
+
+### Fetch and HTTP errors
+
+`sdk.Fetch` returns `(body, status, errStr)`. `errStr` is set when the request
+fails **and** when the server answers with a 4xx/5xx status (for example
+`HTTP 404 Not Found`), so checking `errStr` alone is enough to avoid parsing an
+error page.
+
+The body and status are still returned for an HTTP error. To handle a status
+yourself, such as retrying on 429, look at `status` before giving up on
+`errStr`. A `status` of 0 means no response arrived:
+
+```go
+body, status, errStr := sdk.Fetch(url, "GET", nil, "", nil)
+if status == 429 {
+	// back off and retry
+}
+if errStr != "" {
+	return nil, fmt.Errorf("GET %s: %s", url, errStr)
+}
+```
+
+### Stack traces
+
+When an entry point fails, the app shows a Go-style trace of the extension's
+own code, with the line numbers of your source file. It covers compile errors,
+panics and returned errors. Wrap errors with `%w` rather than `%v` to keep the
+frames of the inner error:
+
+```go
+return nil, fmt.Errorf("load chapter list: %w", err)
+```
 
 ### State across calls
 

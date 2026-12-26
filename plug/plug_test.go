@@ -19,6 +19,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/miru-project/miru-core/ent/enttest"
+	"github.com/miru-project/miru-core/ext"
 	"github.com/miru-project/miru-core/pkg/extension"
 	golang "github.com/miru-project/miru-core/pkg/extension/golang"
 	sdk "github.com/miru-project/miru-core/pkg/extension/golang/sdk"
@@ -32,7 +34,16 @@ import (
 // panics on a nil cookie jar.
 func TestMain(m *testing.M) {
 	network.Init()
-	os.Exit(m.Run())
+	// Settings DB: sdk.GetSetting panics ("unsupported database driver")
+	// without an ent client, and a panic raised inside a native call cannot
+	// be caught by the Scriggo VM's recover — extensions reading settings
+	// (even behind a guarded read) fail every VM entry point. Mirror the
+	// app's startup with an in-memory sqlite.
+	client := enttest.Open(&testing.T{}, "sqlite3", "file:ent?mode=memory&cache=shared&_fk=1&_pragma=foreign_keys(1)")
+	ext.SetEntClientForTest(client)
+	code := m.Run()
+	client.Close()
+	os.Exit(code)
 }
 
 // probeDetailURL derives a real detail URL from the plug's own Latest result,
