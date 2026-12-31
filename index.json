@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "apiVersion": "2",
+  "author": "appdevelpo",
+  "description": "Browse and play the movies and shows on your own Jellyfin server. Enter the server address and login in this extension's settings.",
+  "icon": "https://avatars.githubusercontent.com/u/45698031",
+  "lang": "all",
+  "license": "MIT",
+  "name": "Jellyfin",
+  "nsfw": "false",
+  "package": "jellyfin",
+  "type": "bangumi",
+  "url": "golang/jellyfin.go",
+  "version": "v0.1.0",
+  "webSite": "https://jellyfin.org"
+ },
+ {
+  "apiVersion": "2",
+  "author": "appdevelpo",
+  "description": "Read the manga, comics and PDFs on your own Kavita server. Enter the server address and an auth key in this extension's settings.",
+  "icon": "https://raw.githubusercontent.com/Kareadita/Kavita/develop/UI/Web/src/assets/icons/android-chrome-256x256.png",
+  "lang": "all",
+  "license": "MIT",
+  "name": "Kavita",
+  "nsfw": "false",
+  "package": "kavita",
+  "type": "manga",
+  "url": "golang/kavita.go",
+  "version": "v0.1.0",
+  "webSite": "https://www.kavitareader.com"
+ },
+ {
+  "apiVersion": "2",
+  "author": "appdevelpo",
+  "description": "Read the comics, manga and PDFs on your own Komga server. Enter the server address and login in this extension's settings.",
+  "icon": "https://raw.githubusercontent.com/gotson/komga/master/komga-webui/public/android-chrome-192x192.png",
+  "lang": "all",
+  "license": "MIT",
+  "name": "Komga",
+  "nsfw": "false",
+  "package": "komga",
+  "type": "manga",
+  "url": "golang/komga.go",
+  "version": "v0.1.0",
+  "webSite": "https://komga.org"
+ }
+]
