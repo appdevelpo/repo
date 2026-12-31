@@ -29,6 +29,6 @@ This repo doubles as the extension development bench. See [plug/README.md](plug/
 ## List
 |  Name   | Package | Version | Author | Language | Type | API | Source |
 |  ----   | ---- | --- | ---  | --- | --- | --- | --- |
-| Jellyfin | jellyfin | v0.1.0 | appdevelpo | all | bangumi | 2 | [Source Code](https://github.com/miru-project/repo/blob/main/repo/golang/jellyfin.go) |
-| Kavita | kavita | v0.1.0 | appdevelpo | all | manga | 2 | [Source Code](https://github.com/miru-project/repo/blob/main/repo/golang/kavita.go) |
-| Komga | komga | v0.1.0 | appdevelpo | all | manga | 2 | [Source Code](https://github.com/miru-project/repo/blob/main/repo/golang/komga.go) |
+| Jellyfin | jellyfin | v0.1.0 | appdevelpo | all | bangumi | 2 | [Source Code](https://github.com/appdevelpo/repo/blob/master/repo/golang/jellyfin.go) |
+| Kavita | kavita | v0.1.0 | appdevelpo | all | manga | 2 | [Source Code](https://github.com/appdevelpo/repo/blob/master/repo/golang/kavita.go) |
+| Komga | komga | v0.1.0 | appdevelpo | all | manga | 2 | [Source Code](https://github.com/appdevelpo/repo/blob/master/repo/golang/komga.go) |

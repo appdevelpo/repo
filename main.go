@@ -23,6 +23,13 @@ import (
 // apiVersion is the only API version this repository publishes.
 const apiVersion = "2"
 
+// Where the extension sources are published. The README links to the page of
+// a source, index.json to the raw file that the app downloads.
+const (
+	sourcePage = "https://github.com/appdevelpo/repo/blob/master/"
+	sourceFile = "https://raw.githubusercontent.com/appdevelpo/repo/master/"
+)
+
 func main() {
 	extensions, err := readRepoExtensions()
 	if err != nil {
@@ -83,7 +90,7 @@ This repo doubles as the extension development bench. See [plug/README.md](plug/
 `
 
 	for _, v := range extensions {
-		url := fmt.Sprintf("[Source Code](%s)", "https://github.com/miru-project/repo/blob/main/repo/"+v["url"])
+		url := fmt.Sprintf("[Source Code](%s)", strings.Replace(v["url"], sourceFile, sourcePage, 1))
 		nsfw := v["nsfw"] == "true"
 		if nsfw {
 			continue
@@ -141,9 +148,9 @@ func readRepoExtensions() ([]map[string]string, error) {
 			if err != nil {
 				return nil, fmt.Errorf("repo/%s/%s: %w", sub, de2.Name(), err)
 			}
-			// The download URL must carry the subdirectory so the app can
-			// fetch e.g. js/345movie.net.js or golang/rawkuma.go.
-			extension["url"] = sub + "/" + de2.Name()
+			// A full link, so that the index also works when it is served
+			// from another address than this repository.
+			extension["url"] = sourceFile + path.Join("repo", sub, de2.Name())
 			extensions = append(extensions, extension)
 		}
 	}

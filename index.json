@@ -10,7 +10,7 @@
   "nsfw": "false",
   "package": "jellyfin",
   "type": "bangumi",
-  "url": "golang/jellyfin.go",
+  "url": "https://raw.githubusercontent.com/appdevelpo/repo/master/repo/golang/jellyfin.go",
   "version": "v0.1.0",
   "webSite": "https://jellyfin.org"
  },
@@ -25,7 +25,7 @@
   "nsfw": "false",
   "package": "kavita",
   "type": "manga",
-  "url": "golang/kavita.go",
+  "url": "https://raw.githubusercontent.com/appdevelpo/repo/master/repo/golang/kavita.go",
   "version": "v0.1.0",
   "webSite": "https://www.kavitareader.com"
  },
@@ -40,7 +40,7 @@
   "nsfw": "false",
   "package": "komga",
   "type": "manga",
-  "url": "golang/komga.go",
+  "url": "https://raw.githubusercontent.com/appdevelpo/repo/master/repo/golang/komga.go",
   "version": "v0.1.0",
   "webSite": "https://komga.org"
  }
