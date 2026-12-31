@@ -29,7 +29,7 @@ func main() {
 		log.Fatal(err)
 	}
 	if len(extensions) == 0 {
-		log.Fatal("no extensions found in repo/ -- refusing to publish an empty index")
+		log.Print("no extensions found in repo/ -- publishing an empty index")
 	}
 
 	f, err := os.Create("index.json")
@@ -62,13 +62,15 @@ This repository publishes **V2 API** extensions only. See
 This repo doubles as the extension development bench. See [plug/README.md](plug/README.md).
 
 - The plug/ folder is a plug-and-play test bench for Go (Scriggo V2) extensions.
-- Copy an existing extension as your starting point — for Go: repo/golang/rawkuma.net.go.
+- Start from the Go example in [docs/V2-API.md](docs/V2-API.md).
 - Edit your plug, then run the dual harness: cd plug && go test -v . (or press F5 in
   VS Code — see .vscode/launch.json). Every entry point runs natively AND through
   the Scriggo VM, printing each result as JSON.
 - To publish: the plug file must live at repo/golang/<package>.go (Go) or
   repo/js/<package>.js (JavaScript), with the @package header matching the file
   name and @apiVersion 2. The index.json regenerates automatically on push.
+- Only publish extensions for sources you have the right to distribute. Keep
+  anything else in the gitignored private/ folder: it is never committed or indexed.
 
 > The bench needs a Go >= 1.27.4 toolchain (the index generator itself is
 > stdlib-only). The V2 runtime (miru-core) is vendored as a git submodule, so
@@ -100,9 +102,15 @@ This repo doubles as the extension development bench. See [plug/README.md](plug/
 // download URL must carry it.
 func readRepoExtensions() ([]map[string]string, error) {
 	subdirs := []string{"js", "golang"}
-	var extensions []map[string]string
+	// Non-nil so that an empty repository encodes as [] rather than null.
+	extensions := []map[string]string{}
 	for _, sub := range subdirs {
 		de, err := os.ReadDir(path.Join("repo", sub))
+		if os.IsNotExist(err) {
+			// Git does not track empty directories, so a runtime without
+			// any extension has no directory in a fresh checkout.
+			continue
+		}
 		if err != nil {
 			return nil, fmt.Errorf("read repo/%s: %w", sub, err)
 		}

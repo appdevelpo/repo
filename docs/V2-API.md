@@ -216,9 +216,6 @@ func CreateFilter(pkg string, filter sdk.Filter) map[string]sdk.FilterDefinition
 }
 ```
 
-`repo/golang/rawkuma.net.go` and `repo/golang/royalroad.com.go` are complete
-worked examples.
-
 ### Entry points
 
 `Latest(pkg, page)`, `Search(pkg, keyword, page, filter)`,

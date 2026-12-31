@@ -27,3 +27,6 @@
 /go.work.sum
 
 # Local scratch workspace (parsers, fixtures, probes)
+
+# Extensions that must not be published (never committed, never indexed)
+/private/
