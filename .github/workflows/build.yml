@@ -2,12 +2,14 @@ name: Go
 
 on:
   push:
-    # branches: [ "main" ]
+    branches: [ "master" ]
 
 jobs:
 
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
     - uses: actions/checkout@v3
 
@@ -20,10 +22,16 @@ jobs:
       run: go run ./...
 
     - name: Push new index.json
-      uses: mikeal/publish-to-github-action@master
-      env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH_NAME: 'miru_alpha'
+      run: |
+        git add index.json README.md
+        if git diff --cached --quiet; then
+          echo "index.json and README.md are already up to date"
+          exit 0
+        fi
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git commit -m "chore: regenerate index.json and README.md"
+        git push
 
   # The plug bench compiles the Go extensions against the V2 runtime, which is
   # vendored as the miru-core submodule. It runs the extensions for real
